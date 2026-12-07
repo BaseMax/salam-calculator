@@ -131,7 +131,7 @@ build_windows() {
 
 build_android() {
     stage="$out/android"
-    set -- app android "$here/main.salam" --out "$stage" --abi all \
+    set -- build "$here/main.salam" --platform=android -o "$stage" -- --abi all \
         --version "$version" --build "$(build_number)"
     kind=debug
     if [ -n "${ANDROID_KEYSTORE:-}" ]; then
@@ -144,10 +144,10 @@ build_android() {
 }
 
 build_ios() {
-    "$salam" app ios "$here/main.salam" --out "$out/ios-simulator" \
+    "$salam" build "$here/main.salam" --platform=ios -o "$out/ios-simulator" -- \
         --version "$version" --build "$(build_number)"
     (cd "$out/ios-simulator" && zip -qry "../$file-ios-simulator.zip" App.app)
-    "$salam" app ios "$here/main.salam" --out "$out/ios-device" --ipa \
+    "$salam" build "$here/main.salam" --platform=ios -o "$out/ios-device" -- --ipa \
         --version "$version" --build "$(build_number)"
     cp "$out/ios-device/App.ipa" "$out/$file-ios-unsigned.ipa"
 }
