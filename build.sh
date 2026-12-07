@@ -40,8 +40,12 @@ build_macos() {
     rm -rf "${stage:?}"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     minimum=${MACOSX_DEPLOYMENT_TARGET:-}
+    backend=
+    if [ "$arch" = x86_64 ]; then
+        backend=llvm
+    fi
     "$salam" build "$here" --ui=native ${minimum:+"--target=$arch-apple-macosx$minimum"} \
-        -o "$app/Contents/MacOS/$slug"
+        ${backend:+"--backend=$backend"} -o "$app/Contents/MacOS/$slug"
     work=$(mktemp -d)
     macos_icon "$work" "$app/Contents/Resources/icon.icns"
     rm -rf "${work:?}"
