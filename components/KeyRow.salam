@@ -16,6 +16,7 @@ pub component KeyRow(actions: str, send: func (str, str)):
         max height = 92
         each _, action in str.Fields(actions):
             Key:
+                key = action
                 action = action
                 send = send
             end

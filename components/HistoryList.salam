@@ -17,6 +17,7 @@ pub component HistoryList(entries: Vector<model.Entry>, send: func (str, str)):
         end
         each i, entry in entries:
             HistoryEntry:
+                key = i
                 position = i
                 source = entry.source
                 result = entry.result

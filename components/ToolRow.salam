@@ -17,6 +17,7 @@ pub component ToolRow(actions: str, send: func (str, str)):
         end
         each _, action in str.Fields(actions):
             Key:
+                key = action
                 action = action
                 send = send
             end

@@ -43,7 +43,7 @@ Actions and keeps the packages as workflow artifacts.
 
 ## Build
 
-You need [Salam](https://github.com/SalamLang/Salam) 0.7.1 or newer.
+You need [Salam](https://github.com/SalamLang/Salam) 0.7.5 or newer.
 
 ```sh
 salam run . --ui=native

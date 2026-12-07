@@ -32,6 +32,7 @@ component TileRow(first: str, second: str):
         gap = 44
         each _, symbol in str.Fields(first + " " + second):
             Tile:
+                key = symbol
                 symbol = symbol
                 ink = symbol == "=" ? "#ffffff" : "#d4501c"
                 face = symbol == "=" ? "#1d212a" : "#ffffff"
@@ -51,7 +52,13 @@ page:
         align = "center"
         justify = "center"
         background = "linear(135, #ff9a2e, #f0435f)"
-        TileRow: first = "+" second = "−" end
-        TileRow: first = "×" second = "=" end
+        TileRow:
+            first = "+"
+            second = "−"
+        end
+        TileRow:
+            first = "×"
+            second = "="
+        end
     end
 end

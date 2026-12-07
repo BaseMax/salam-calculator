@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SALAM_VERSION: "0.7.1"
+  SALAM_VERSION: "0.7.5"
   GH_TOKEN: ${{ github.token }}
 
 jobs:

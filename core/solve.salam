@@ -7,6 +7,8 @@
 
 package solve
 
+import str
+
 include "scan.salam"
 include "model.salam"
 include "exact.salam"
@@ -21,10 +23,11 @@ func completed(expr: str): str:
         end
         out = scan.DropLast(out, 1)
     end
-    repeat scan.OpenBrackets(out):
-        out += ")"
+    open := scan.OpenBrackets(out)
+    if open <= 0:
+        ret out
     end
-    ret out
+    ret out + str.Repeat(")", open)
 end
 
 func is_operation(expr: str): bool:
